@@ -1,5 +1,18 @@
 # カイテック 新HP（提案用）
 
+## [▶ サンプルサイトを開く](https://oga-0923.github.io/kaitec-hp2/)
+
+| 見たいページ | リンク |
+|---|---|
+| 事業 | [建物解体](https://oga-0923.github.io/kaitec-hp2/business-demolition.html) ・ [アスベスト除去](https://oga-0923.github.io/kaitec-hp2/business-asb.html) ・ [土木・外構・地盤改良](https://oga-0923.github.io/kaitec-hp2/business-cew.html) ・ [リサイクル](https://oga-0923.github.io/kaitec-hp2/business-recycling.html) ・ [廃棄物コンテナ（料金計算）](https://oga-0923.github.io/kaitec-hp2/business-container.html) |
+| 会社 | [会社案内](https://oga-0923.github.io/kaitec-hp2/companyoverview.html) ・ [認証と環境](https://oga-0923.github.io/kaitec-hp2/certifications.html) ・ [お客様の声](https://oga-0923.github.io/kaitec-hp2/blog.html) ・ [採用](https://oga-0923.github.io/kaitec-hp2/kyujin.html) |
+| 窓口 | [見積を頼む](https://oga-0923.github.io/kaitec-hp2/onlinequote.html) ・ [問い合わせ](https://oga-0923.github.io/kaitec-hp2/contact.html) |
+| 外国語 | [English](https://oga-0923.github.io/kaitec-hp2/en/) ・ [简体中文](https://oga-0923.github.io/kaitec-hp2/zh/) ・ [Português](https://oga-0923.github.io/kaitec-hp2/pt/) ほか、サイト右上で11言語に切り替え |
+
+提案用の試作です。公式サイトは [kaitec.tv](https://www.kaitec.tv/) です。フォームはまだ送信できません。
+
+## このリポジトリについて
+
 [kaitec.tv](https://www.kaitec.tv/) を置き換えるための新しいHP。現行サイトの全101ページと採用サイト4ページを調べて作った（2026-12-29）。12ページ × 11言語。
 
 - `docs/` … 完成したサイト。`docs/index.html` を開くと見られる（手で編集しない）。提案用の公開先は https://oga-0923.github.io/kaitec-hp2/ で、`main` に push すると更新される
