@@ -101,7 +101,7 @@ ${['onlinequote', 'contact', 'kyujin', '404'].includes(p) ? '' : `<section class
 <footer><div class="wrap"><div><strong>${t('brand')}</strong><p>〒441-8113 ${ja ? D.offices[0][2] : `<bdi>${D.offices[0][3]}</bdi>`}<br>${telA(TEL)}</p><p>${ext('https://www.instagram.com/kaitec_kaitai', 'Instagram')} ${ext('https://www.tiktok.com/@kaitec_kaitai', 'TikTok')}</p></div><nav aria-label="${t('n_biz')}">${bizn}</nav><nav aria-label="${t('menu')}">${main}${ext('https://www.kaitec.tv/request', t('f_emp'))}</nav></div>${PROPOSAL ? `<p class="wrap note">${t('ph')}</p>` : ''}</footer>
 <div class="mbar">${telA(TEL)}${btn('onlinequote.html', 'n_quote', 'go')}</div>
 ${p === '404' ? `<script>const M=${JSON.stringify(redirects)};const q=decodeURIComponent(location.pathname).replace(/\\/$/,'').normalize('NFC');const b=Object.keys(M).find(k=>q.endsWith(k));if(b)location.replace(q.slice(0,-b.length)+'/'+M[b].replace(/(#|$)/,'.html$1'))</script>` : ''}<script src="${A}app.js" defer></script></body></html>`;
-    if (p === '404') html = html.replace(/href="(?!https?:|\/|#|tel:|data:)([^"]+)"/g, `href="${SITE_ROOT}$1"`);
+    if (p === '404') html = html.replace(/href="(?!https?:|\/|#|tel:|data:)([^"]+)"/g, `href="${SITE_ROOT}$1"`); if (p === '404') html = html.replace(/<option value="(?!\/)/g, `<option value="${SITE_ROOT}`);
     fs.writeFileSync(OUT + (ja ? '' : lang + '/') + p + '.html', html);
   }
 }
