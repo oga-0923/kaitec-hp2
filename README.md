@@ -2,7 +2,7 @@
 
 [kaitec.tv](https://www.kaitec.tv/) を置き換えるための新しいHP。現行サイトの全101ページと採用サイト4ページを調べて作った（2026-12-29）。12ページ × 11言語。
 
-- `docs/` … 完成したサイト。`docs/index.html` を開くと見られる（手で編集しない）
+- `docs/` … 完成したサイト。`docs/index.html` を開くと見られる（手で編集しない）。提案用の公開先は https://oga-0923.github.io/kaitec-hp2/ で、`main` に push すると更新される
 - `node build.mjs` … `data/` と `src/` から `docs/` を作り直す（外部パッケージ不要）
 - `node test.mjs` … リンク、旧URLの行き先、訳し漏れの検査
 - `config.mjs` … 公開前に変える設定
@@ -30,7 +30,7 @@
 4. `/request` の従業員用フォームの移行先を決める。Wixを止めると使えなくなる
 5. 代表メッセージは要約。原稿をもらって差し替える
 6. 日本語以外の、母語話者による確認
-7. `PROPOSAL = false` にして再生成（帯と noindex が外れ、sitemap が出る）
+7. `PROPOSAL = false`、`SITE_ROOT = '/'` にして再生成（帯と noindex が外れ、sitemap が出る）
 
 ## 現行サイトの記載で確認が必要な点
 

@@ -1,4 +1,5 @@
 // node test.mjs … 旧URLの行き先、内部リンク、訳し漏れ、料金計算を検査する
+import { SITE_ROOT } from './config.mjs';
 import fs from 'node:fs';
 import { container as c, langs } from './data/site.mjs';
 const D = new URL('./docs/', import.meta.url).pathname, bad = [];
@@ -9,7 +10,7 @@ let links = 0;
 for (const f of files) {
   const dir = f.includes('/') ? f.split('/')[0] + '/' : '';
   for (const [, h] of html[f].matchAll(/(?:href|value)="([^"]*\.html[^"]*)"/g)) { links++;
-    const [p, id] = h.split('#'); const q = p.split('?')[0]; const t = q.startsWith('/') ? q.slice(1) : q.startsWith('../') ? q.slice(3) : dir + q;
+    const [p, id] = h.split('#'); const q = p.split('?')[0]; const t = q.startsWith(SITE_ROOT) ? q.slice(SITE_ROOT.length) || 'index.html' : q.startsWith('../') ? q.slice(3) : dir + q;
     if (!has(t, id)) bad.push(`リンク切れ ${f} → ${h}`); }
   const ids = [...html[f].matchAll(/ id="([^"]+)"/g)].map(m => m[1]); if (new Set(ids).size < ids.length) bad.push('id重複 ' + f);
   if ((html[f].match(/<h1/g) || []).length !== 1) bad.push('h1が1つでない ' + f);

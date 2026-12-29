@@ -1,6 +1,6 @@
 // node build.mjs → docs/ に 12ページ×11言語を書き出す。外部パッケージ不要
 import fs from 'node:fs';
-import { PROPOSAL, BASE, FORM_ENDPOINT, LOCAL_MEDIA } from './config.mjs';
+import { PROPOSAL, BASE, SITE_ROOT, FORM_ENDPOINT, LOCAL_MEDIA } from './config.mjs';
 import * as D from './data/site.mjs';
 const { langs, TEL, photo, biz } = D;
 const ROOT = new URL('./', import.meta.url).pathname, OUT = ROOT + 'docs/';
@@ -71,7 +71,7 @@ function make(lang) {
     kyujin: () => head('j_h', 'j_p', 'water') + `<section class="wrap" id="people"><h2>${t('j_ppl')}</h2><ul class="ppl">${D.people.map(([k, a, b]) => `<li>${img(k, 600, 450, ja ? a : b)}<h3>${ja ? a : b}</h3><p class="where">${t(k + 'r')}</p><p>${t(k + 'p')}</p></li>`).join('')}</ul></section>
 <section class="band"><div class="wrap"><h2>${t('j_car')}</h2><ol class="car">${[1, 2, 3, 4].map(i => `<li><b>${t(`j${i}y`)}</b><h3>${t('j' + i)}</h3><p>${t(`j${i}p`)}</p></li>`).join('')}</ol><p class="note">${t('j_note')}</p></div></section>
 <section class="wrap" id="apply"><h2>${t('j_cond')}</h2><dl class="tbl">${[1, 2, 3, 4, 5, 6, 7, 8].map(i => row('jc' + i, t(`jc${i}v`))).join('')}</dl><p class="acts">${ext('https://en-gage.net/kaitecpublic_saiyo/', t('j_apply'), 'btn go')}${ext('https://recruit.kaitec.tv/', t('j_site'), 'btn')}</p></section>`,
-    404: () => `<section class="phead"><div class="wrap"><h1>${t('nf_h')}</h1><p class="lead">${t('nf_p')}</p>${btn('/', 'n_home')}</div></section>`,
+    404: () => `<section class="phead"><div class="wrap"><h1>${t('nf_h')}</h1><p class="lead">${t('nf_p')}</p>${btn(SITE_ROOT, 'n_home')}</div></section>`,
   };
   const title = { index: 'h_title', onlinequote: 'n_quote', contact: 'n_contact', companyoverview: 'n_com', certifications: 'n_cert', blog: 'b_h', kyujin: 'n_job', 404: 'nf_h', ...Object.fromEntries(biz.map(([s, k]) => [s, 'p_' + k])) };
   const desc = { index: 'h_lead', onlinequote: 'q_p', contact: 'ct_p', companyoverview: 'co_phip', certifications: 'ce_p', blog: 'v_p', kyujin: 'j_p', 404: 'nf_p', ...Object.fromEntries(biz.map(([s, k]) => [s, 's_' + k])) };
@@ -85,7 +85,7 @@ function make(lang) {
     const pp = p === '404' ? 'index' : p;
     const alt = PROPOSAL || p === '404' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url(lang, p)}">` + langs.map(([l]) => `<link rel="alternate" hreflang="${HL[l] || l}" href="${url(l, p)}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${url('ja', p)}">`;
     const ld = p === 'index' ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'GeneralContractor', name: '株式会社カイテック', url: BASE, telephone: '+81-532-46-8196', foundingDate: '1989-05', areaServed: ['愛知県', '静岡県'], address: { '@type': 'PostalAddress', postalCode: '441-8113', addressRegion: '愛知県', addressLocality: '豊橋市', streetAddress: '西幸町字東脇211-1', addressCountry: 'JP' } })}</script>` : '';
-    const A = p === '404' ? '/' : R; // 404 は階層が不定なので絶対パス
+    const A = p === '404' ? SITE_ROOT : R; // 404 は階層が不定なので絶対パス
     let html = `<!doctype html>
 <html lang="${HL[lang] || lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${t(title[p])} | ${t('brand')}</title><meta name="description" content="${t(desc[p])}">${alt}<meta property="og:title" content="${t(title[p])} | ${t('brand')}"><meta property="og:description" content="${t(desc[p])}"><meta property="og:type" content="website"><meta name="theme-color" content="#0b2a57">
@@ -101,7 +101,7 @@ ${['onlinequote', 'contact', 'kyujin', '404'].includes(p) ? '' : `<section class
 <footer><div class="wrap"><div><strong>${t('brand')}</strong><p>〒441-8113 ${ja ? D.offices[0][2] : `<bdi>${D.offices[0][3]}</bdi>`}<br>${telA(TEL)}</p><p>${ext('https://www.instagram.com/kaitec_kaitai', 'Instagram')} ${ext('https://www.tiktok.com/@kaitec_kaitai', 'TikTok')}</p></div><nav aria-label="${t('n_biz')}">${bizn}</nav><nav aria-label="${t('menu')}">${main}${ext('https://www.kaitec.tv/request', t('f_emp'))}</nav></div>${PROPOSAL ? `<p class="wrap note">${t('ph')}</p>` : ''}</footer>
 <div class="mbar">${telA(TEL)}${btn('onlinequote.html', 'n_quote', 'go')}</div>
 ${p === '404' ? `<script>const M=${JSON.stringify(redirects)};const q=decodeURIComponent(location.pathname).replace(/\\/$/,'').normalize('NFC');const b=Object.keys(M).find(k=>q.endsWith(k));if(b)location.replace(q.slice(0,-b.length)+'/'+M[b].replace(/(#|$)/,'.html$1'))</script>` : ''}<script src="${A}app.js" defer></script></body></html>`;
-    if (p === '404') html = html.replace(/href="(?!https?:|\/|#|tel:|data:)([^"]+)"/g, 'href="/$1"');
+    if (p === '404') html = html.replace(/href="(?!https?:|\/|#|tel:|data:)([^"]+)"/g, `href="${SITE_ROOT}$1"`);
     fs.writeFileSync(OUT + (ja ? '' : lang + '/') + p + '.html', html);
   }
 }
